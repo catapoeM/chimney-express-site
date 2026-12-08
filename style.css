@@ -1,0 +1,26 @@
+/* Shared look of the site: the night sky of the game, no outside fonts or scripts. */
+:root { --bg: #0b1430; --card: #121d42; --txt: #eef2ff; --dim: #aab4d6; --gold: #f2c14e; --line: #26325e; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 18px 60px; }
+nav.top { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; padding: 6px 0 14px; border-bottom: 1px solid var(--line); }
+nav.top a { color: var(--txt); text-decoration: none; }
+nav.top a.on, nav.top a:hover { color: var(--gold); }
+nav.top .brand { font-weight: 700; color: var(--gold); margin-right: auto; display: flex; align-items: center; gap: 8px; }
+nav.top .brand img { width: 28px; height: 28px; border-radius: 7px; }
+h1 { font-size: 30px; margin: 22px 0 4px; color: var(--gold); line-height: 1.2; }
+h2 { font-size: 20px; margin: 30px 0 8px; }
+.lead { color: var(--dim); font-size: 18px; margin: 0 0 18px; }
+a { color: var(--gold); }
+.hero { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; margin: 18px 0; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0; }
+.shots img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; margin: 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.grid .box { margin: 0; }
+.grid h3 { margin: 10px 0 4px; font-size: 17px; color: var(--gold); }
+.grid p { margin: 0 0 10px; color: var(--txt); }
+ul { padding-left: 22px; }
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; }
+footer a { color: var(--dim); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
