@@ -1,2 +1,25 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# ---------------------------------------------------------------------------
+# GitHub language bar (Linguist)
+# GitHub shows the "Languages" bar on the repository page by counting the
+# bytes of each language. The rules below make sure it counts the right files.
+# ---------------------------------------------------------------------------
+
+# Code that is counted in the bar
+*.html linguist-language=HTML
+*.css  linguist-language=CSS
+
+# The favicon is drawn by hand in SVG, so count it too
+# (GitHub leaves SVG out of the bar by default)
+*.svg  linguist-detectable
+
+# Pictures are binary and are never counted
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+
+# Documentation is not counted as code
+*.md   linguist-documentation
