@@ -16,10 +16,16 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-~93%25-3178C6?logo=typescript&logoColor=white" alt="TypeScript ~93%">
+  <img src="https://img.shields.io/badge/Phaser-4-8B5CF6" alt="Phaser 4">
+  <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white" alt="Vitest">
+  <img src="https://img.shields.io/badge/Capacitor-119EFF?logo=capacitor&logoColor=white" alt="Capacitor">
+  <img src="https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white" alt="Supabase">
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/SVG-FFB13B?logo=svg&logoColor=black" alt="SVG">
-  <img src="https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white" alt="GitHub Pages">
 </p>
 
 <p align="center">
@@ -50,10 +56,59 @@ don't wake the families.
 
 ## Tech stack
 
-### This website
+The project is made of two repositories: the **game** (private) and this **website** (public).
 
-A small static site with **no build step, no framework, no outside fonts and no trackers**. It is served as-is by
-GitHub Pages.
+### Languages: the game
+
+The game is a web game written in TypeScript and wrapped as an Android app. Everything you see and hear is made in
+code: no picture files for the towns, no recorded music.
+
+| Language / tool | Share | Used for |
+| --- | ---: | --- |
+| ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) game | **~79%** | Everything in the game: rules, drawing, sound, menus |
+| ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) tests ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white) | ~14% | The 82 test files that check the rules |
+| ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) | ~5% | The translation tables and the script that makes the language files |
+| ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) | ~2% | Menus, HUD, settings, the privacy page |
+| ![SQL](https://img.shields.io/badge/SQL-4169E1?logo=postgresql&logoColor=white) ![Edge Function](https://img.shields.io/badge/Edge%20Function-3FCF8E?logo=supabase&logoColor=white) | < 1% | Save codes and leaderboards on the server |
+| ![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white) | ~0.1% | Android: full screen and Play Integrity (Capacitor does the rest) |
+
+### Inside the game's TypeScript
+
+| Part | Share of the game code | What's in it |
+| --- | ---: | --- |
+| Drawing the world (`src/art`, Canvas 2D) | **~50%** | Every landmark, house, backdrop, present and character, drawn in code |
+| Game rules (`src/logic`, plain TypeScript) | ~31% | Maps as data, jumping, wind, snow, fog, the customs of each town, save, leaderboards |
+| Scenes (`src/scenes`, Phaser 4) | ~14% | What moves on screen every frame, lights, snow, sounds per event |
+| Sound (`src/audio`, Web Audio) | ~2% | Songs, instruments, bells, wind, Santa's voice |
+| Menus and HUD (`src/ui`) | ~2% | Start screen, settings, save code, ornament trees, leaderboards |
+| Startup (`src/main.ts`, i18n) | ~1% | Starting the game, languages |
+
+Half of the game is drawing: the towns are made by hand in code, landmark by landmark. Phaser is the engine
+underneath, but most of the code is the game's own content and rules. Vite and Capacitor are build and packaging
+tools, so they add almost no code of their own.
+
+<sub>Approximate shares, measured from the size of the project's own source files, without libraries and without the
+generated language files.</sub>
+
+### Frameworks, tools and services
+
+| Technology | Role |
+| --- | --- |
+| ![Phaser](https://img.shields.io/badge/Phaser%204-8B5CF6) | Game engine: camera, GPU drawing, scenes, input |
+| ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) | Build and dev server (also runs on a phone in the same Wi-Fi) |
+| ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white) | Tests for the rules: every jump works with a full sack, every present is reachable, every text fits |
+| ![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?logo=capacitor&logoColor=white) | Turns the web game into the Android app: full screen, Back button, pause in the background |
+| ![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white) | Target platform, released on Google Play |
+| ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white) | Optional save code and leaderboards, with an Edge Function that checks scores (EU database, no names or emails) |
+| Canvas 2D API | Every landmark, sky and backdrop is drawn in code after the real buildings, then baked into a picture |
+| Web Audio API | The Christmas songs are written as notes and played by small instruments built in code |
+| ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?logo=githubpages&logoColor=white) | Hosts this website |
+
+More detail on the [How it is made](https://catapoem.github.io/chimney-express-site/tech.html) page.
+
+### Languages: this website
+
+A small static site with **no build step, no framework, no outside fonts and no trackers**.
 
 | Language | Share | Used for |
 | --- | ---: | --- |
@@ -61,26 +116,9 @@ GitHub Pages.
 | SVG | ~8% | The favicon, drawn by hand |
 | CSS | ~5% | One shared stylesheet with the game's night-sky colors |
 
-> The **Languages** bar on the right of the GitHub repository page shows these percentages live. GitHub works them
-> out from the size of the files, and [`.gitattributes`](.gitattributes) tells it which files to count
-> (pictures and this README are left out).
-
-### The game (private repository)
-
-The game itself is a web game wrapped as an Android app. Everything you see and hear is made in code.
-
-| Technology | Role |
-| --- | --- |
-| ![Phaser](https://img.shields.io/badge/Phaser%204-8B5CF6?logoColor=white) | Game engine: camera, GPU drawing, scenes, input |
-| ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) | The whole game, from the rules to the menus |
-| ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) | Build and dev server (also on a phone in the same Wi-Fi) |
-| ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white) | 80+ test files: every jump works, every present is reachable, every text fits |
-| ![Capacitor](https://img.shields.io/badge/Capacitor-119EFF?logo=capacitor&logoColor=white) | Turns the web game into the Android app |
-| ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white) | Optional save code and leaderboards (EU database, no names or emails) |
-| Canvas 2D API | Every landmark, sky and backdrop is drawn in code, then baked into a picture |
-| Web Audio API | The Christmas songs are written as notes and played by small instruments built in code |
-
-More detail on the [How it is made](https://catapoem.github.io/chimney-express-site/tech.html) page.
+> **Why GitHub's bar for this repo shows only HTML, SVG and CSS:** GitHub can only count the files in this
+> repository, and the TypeScript of the game lives in the private game repository. The tables above show the
+> whole project.
 
 ---
 
